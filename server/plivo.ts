@@ -5,8 +5,8 @@ const authId = process.env.PLIVO_AUTH_ID;
 const authToken = process.env.PLIVO_AUTH_TOKEN;
 const plivoNumber = process.env.PLIVO_PHONE_NUMBER;
 
-if (!authId || !authToken || !plivoNumber) {
-  console.warn("Warning: Plivo credentials not configured. Set PLIVO_AUTH_ID, PLIVO_AUTH_TOKEN, and PLIVO_PHONE_NUMBER.");
+if (!authId || !authToken) {
+  console.warn("Warning: Plivo credentials not configured. Set PLIVO_AUTH_ID and PLIVO_AUTH_TOKEN.");
 }
 
 export const plivoClient = authId && authToken ? new plivo.Client(authId, authToken) : null;

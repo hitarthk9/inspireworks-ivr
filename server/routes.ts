@@ -38,7 +38,7 @@ export async function registerRoutes(
       if (!plivoClient) {
         return res.status(500).json({ 
           error: "Plivo not configured",
-          message: "Please set PLIVO_AUTH_ID, PLIVO_AUTH_TOKEN, and PLIVO_PHONE_NUMBER environment variables"
+          message: "Please set PLIVO_AUTH_ID and PLIVO_AUTH_TOKEN environment variables"
         });
       }
 
