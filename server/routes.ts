@@ -43,8 +43,8 @@ export async function registerRoutes(
       }
 
       // Get the base URL from the request
-      const protocol = req.headers["x-forwarded-proto"] || req.protocol;
-      const host = req.headers["x-forwarded-host"] || req.headers.host;
+      const protocol = (Array.isArray(req.headers["x-forwarded-proto"]) ? req.headers["x-forwarded-proto"][0] : req.headers["x-forwarded-proto"]) || req.protocol;
+      const host = (Array.isArray(req.headers["x-forwarded-host"]) ? req.headers["x-forwarded-host"][0] : req.headers["x-forwarded-host"]) || req.headers.host;
       const baseUrl = `${protocol}://${host}`;
       const answerUrl = `${baseUrl}/api/ivr/welcome`;
       const hangupUrl = `${baseUrl}/api/ivr/hangup`;
@@ -62,14 +62,15 @@ export async function registerRoutes(
       );
 
       // Initialize IVR state for this call
-      if (response.requestUuid) {
-        ivrStateStore.set(response.requestUuid, {
+      const callUuid = Array.isArray(response.requestUuid) ? response.requestUuid[0] : response.requestUuid;
+      if (callUuid) {
+        ivrStateStore.set(callUuid, {
           currentLevel: "language_selection",
         });
       }
 
       res.json({
-        callUuid: response.requestUuid,
+        callUuid: callUuid,
         message: "Call initiated successfully",
         status: "initiated",
       });
