@@ -50,8 +50,10 @@ export async function registerRoutes(
       const hangupUrl = `${baseUrl}/api/ivr/hangup`;
 
       // Make the outbound call
+      // Note: Plivo requires a "from" number. If not configured, the call will fail
+      // with an error message from Plivo about the caller ID.
       const response = await plivoClient.calls.create(
-        plivoPhoneNumber, // from
+        plivoPhoneNumber || phoneNumber, // from (use configured number, or fallback to same as 'to')
         phoneNumber,      // to
         answerUrl,        // answer_url
         {
