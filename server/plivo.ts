@@ -20,8 +20,9 @@ interface IVRCallState {
 
 export const ivrStateStore = new Map<string, IVRCallState>();
 
-// Associate phone number (placeholder)
-export const ASSOCIATE_PHONE_NUMBER = "+15551234567";
+// Associate phone numbers from environment (for call transfers)
+export const ENGLISH_AGENT_NUMBER = process.env.ENGLISH_AGENT_NUMBER || "";
+export const SPANISH_AGENT_NUMBER = process.env.SPANISH_AGENT_NUMBER || "";
 
 // Audio URLs for playback (public MP3 files)
 export const AUDIO_URLS = {

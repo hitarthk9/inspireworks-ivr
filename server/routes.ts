@@ -7,7 +7,8 @@ import {
   plivoPhoneNumber, 
   ivrStateStore, 
   generateXML,
-  ASSOCIATE_PHONE_NUMBER,
+  ENGLISH_AGENT_NUMBER,
+  SPANISH_AGENT_NUMBER,
   AUDIO_URLS
 } from "./plivo";
 
@@ -200,17 +201,21 @@ export async function registerRoutes(
         <Hangup/>
       `);
     } else if (digits === "2") {
-      // Transfer to associate
+      // Transfer to associate based on language
+      const agentNumber = isSpanish ? SPANISH_AGENT_NUMBER : ENGLISH_AGENT_NUMBER;
       const message = isSpanish
         ? "Conectándole con un asociado. Por favor espere."
         : "Connecting you to a live associate. Please hold.";
+      const unavailableMsg = isSpanish
+        ? "El asociado no está disponible. Adiós."
+        : "The associate is not available. Goodbye.";
 
       xml = generateXML(`
         <Speak voice="WOMAN" ${isSpanish ? 'language="es-ES"' : ''}>${message}</Speak>
         <Dial callerId="${plivoPhoneNumber}">
-          <Number>${ASSOCIATE_PHONE_NUMBER}</Number>
+          <Number>${agentNumber}</Number>
         </Dial>
-        <Speak voice="WOMAN" ${isSpanish ? 'language="es-ES"' : ''}>The associate is not available. Goodbye.</Speak>
+        <Speak voice="WOMAN" ${isSpanish ? 'language="es-ES"' : ''}>${unavailableMsg}</Speak>
         <Hangup/>
       `);
     } else {
